@@ -1,0 +1,32 @@
+name: Import source
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack source
+        run: |
+          set -e
+          curl -L --fail --retry 3 -o /tmp/source.zip "https://aka.doubaocdn.com/s/VUbfIQOq82"
+          rm -rf /tmp/source && mkdir -p /tmp/source
+          unzip -q /tmp/source.zip -d /tmp/source
+          rsync -a /tmp/source/ ./
+      - name: Commit imported source
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f .github/workflows/import-source.yml || true
+          git add -A
+          git commit -m "Import Shixun2 Harness Bench agent source"
+          git push
