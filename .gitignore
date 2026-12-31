@@ -1,0 +1,22 @@
+# Runtime state and local secrets
+.browser_state/
+.hb_traces/
+.workbuddy/
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local reports / archives / temporary debug files
+debug_replica_reports/
+live_reports/
+live_runs/
+trace_reports/
+*.zip
+diag_*
+*_report.json
+*_report.md
+
+# Third-party checkout (optional backend; installed separately)
+deepseek-harness/

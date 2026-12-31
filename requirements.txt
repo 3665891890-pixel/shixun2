@@ -1,0 +1,10 @@
+requests
+certifi
+Pillow
+pypdf
+markitdown
+trafilatura
+ddgs
+playwright
+rapidocr_onnxruntime
+numpy
